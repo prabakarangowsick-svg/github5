@@ -1,1 +1,190 @@
-https://github.com/prabakarangowsick-svg/github5.gitgit
+# Student Management System
+# Python 100+ Lines Project
+
+students = []
+
+def welcome():
+    print("=" * 40)
+    print("     STUDENT MANAGEMENT SYSTEM")
+    print("=" * 40)
+
+def add_student():
+    print("\n--- Add Student ---")
+
+    name = input("Enter student name: ")
+    roll = input("Enter roll number: ")
+    age = input("Enter age: ")
+    department = input("Enter department: ")
+
+    student = {
+        "name": name,
+        "roll": roll,
+        "age": age,
+        "department": department,
+        "marks": []
+    }
+
+    students.append(student)
+
+    print("Student added successfully!")
+
+def display_students():
+    print("\n--- Student Details ---")
+
+    if len(students) == 0:
+        print("No students found!")
+        return
+
+    for student in students:
+        print("-" * 30)
+        print("Name:", student["name"])
+        print("Roll Number:", student["roll"])
+        print("Age:", student["age"])
+        print("Department:", student["department"])
+
+def search_student():
+    print("\n--- Search Student ---")
+
+    roll = input("Enter roll number: ")
+
+    for student in students:
+        if student["roll"] == roll:
+            print("Student Found!")
+            print("Name:", student["name"])
+            print("Age:", student["age"])
+            print("Department:", student["department"])
+            return
+
+    print("Student not found!")
+
+def delete_student():
+    print("\n--- Delete Student ---")
+
+    roll = input("Enter roll number: ")
+
+    for student in students:
+        if student["roll"] == roll:
+            students.remove(student)
+            print("Student deleted successfully!")
+            return
+
+    print("Student not found!")
+
+def add_marks():
+    print("\n--- Add Marks ---")
+
+    roll = input("Enter roll number: ")
+
+    for student in students:
+        if student["roll"] == roll:
+            marks = int(input("Enter marks: "))
+            student["marks"].append(marks)
+            print("Marks added successfully!")
+            return
+
+    print("Student not found!")
+
+def calculate_average():
+    print("\n--- Calculate Average ---")
+
+    roll = input("Enter roll number: ")
+
+    for student in students:
+        if student["roll"] == roll:
+            if len(student["marks"]) == 0:
+                print("No marks available!")
+                return
+
+            average = sum(student["marks"]) / len(student["marks"])
+
+            print("Student:", student["name"])
+            print("Average Marks:", average)
+            return
+
+    print("Student not found!")
+
+def show_grade():
+    print("\n--- Student Grade ---")
+
+    roll = input("Enter roll number: ")
+
+    for student in students:
+        if student["roll"] == roll:
+
+            if len(student["marks"]) == 0:
+                print("No marks available!")
+                return
+
+            average = sum(student["marks"]) / len(student["marks"])
+
+            if average >= 90:
+                grade = "A+"
+            elif average >= 80:
+                grade = "A"
+            elif average >= 70:
+                grade = "B"
+            elif average >= 60:
+                grade = "C"
+            elif average >= 50:
+                grade = "D"
+            else:
+                grade = "Fail"
+
+            print("Name:", student["name"])
+            print("Average:", average)
+            print("Grade:", grade)
+            return
+
+    print("Student not found!")
+
+def show_menu():
+    print("\n========== MAIN MENU ==========")
+    print("1. Add Student")
+    print("2. Display Students")
+    print("3. Search Student")
+    print("4. Delete Student")
+    print("5. Add Marks")
+    print("6. Calculate Average")
+    print("7. Show Grade")
+    print("8. Exit")
+    print("===============================")
+
+def main():
+
+    welcome()
+
+    while True:
+
+        show_menu()
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            add_student()
+
+        elif choice == "2":
+            display_students()
+
+        elif choice == "3":
+            search_student()
+
+        elif choice == "4":
+            delete_student()
+
+        elif choice == "5":
+            add_marks()
+
+        elif choice == "6":
+            calculate_average()
+
+        elif choice == "7":
+            show_grade()
+
+        elif choice == "8":
+            print("Thank you for using the system!")
+            break
+
+        else:
+            print("Invalid choice! Try again.")
+
+main()
